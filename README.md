@@ -80,6 +80,10 @@ uv run --no-sync evalrecount compare examples/LFM2.5-230M-IFBench.F16.json examp
 
 For a model newer than the Python bindings, download a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) and add `--llama-server path/to/llama-server`.
 
+## Share a receipt
+
+So far these runs come from one Windows laptop. If you recount a score, please [open an issue](https://github.com/KobkoonCoding/evalrecount/issues/new?template=receipt.md) and attach your receipt, whatever the verdict. A run that broke is just as useful. Anyone can check your receipt with `verify`.
+
 ## Check these results without a model
 
 ```
