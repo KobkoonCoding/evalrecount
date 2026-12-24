@@ -18,16 +18,16 @@ HERE = Path(__file__).parent
 ALPHA, QUESTIONS, AUDITS, BATCH = 0.05, 1000, 10_000, 1000
 
 
-def receipts() -> dict[str, dict]:
-    return {path.stem: json.loads(path.read_text("utf-8")) for path in sorted((HERE / "examples").glob("*.json"))}
+def receipts(folder: str = "examples") -> dict[str, dict]:
+    return {path.stem: json.loads(path.read_text("utf-8")) for path in sorted((HERE / folder).glob("*.json"))}
 
 
-def print_receipts(found: dict[str, dict]) -> None:
-    print("\n1. Re-runs of scores that other people published")
+def print_receipts(found: dict[str, dict], folder: str = "examples") -> None:
     for name, receipt in found.items():
         record, done, verdict = receipt["record"], receipt["outcomes"], receipt["verdict"]
         rerun = f"{done['passed']} of {done['run']} = {done['passed'] / done['run']:.2%}" if done["run"] == record["items"] else f"stopped after {done['run']} of {record['items']}"
-        print(f"   {record['name']}: announced {record['claimed']:.2%}, re-run {rerun}, {verdict['score']} after {verdict['score_items']}   [examples/{name}.json]")
+        model = f", {verdict['model']}" if "model" in verdict else ""
+        print(f"   {record['name']}: announced {record['claimed']:.2%}, re-run {rerun}, {verdict['score']} after {verdict['score_items']}{model}   [{folder}/{name}.json]")
 
 
 def print_smaller_files(found: dict[str, dict]) -> None:
@@ -93,7 +93,10 @@ def print_error_limit() -> None:
 
 if __name__ == "__main__":
     found = receipts()
+    print("\n1. Re-runs of scores that other people published")
     print_receipts(found)
+    print("\n   Old scores drawn at random")
+    print_receipts(receipts("results/random"), "results/random")
     print_smaller_files(found)
     print_coverage()
     print_error_limit()

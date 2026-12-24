@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
+from evalrecount.seeds import Beacon, audit_order
 from evalrecount.sequential import Side, mean_side
 
 SPEC = importlib.util.spec_from_file_location("reproduce", Path(__file__).parents[1] / "reproduce.py")
@@ -29,3 +30,11 @@ def test_every_example_is_printed_with_its_file(capsys):
     reproduce.print_receipts(found)
     printed = capsys.readouterr().out
     assert all(f"[examples/{name}.json]" in printed for name in found)
+
+
+def test_the_random_draw_has_six_receipts_in_the_drand_order():
+    drawn = reproduce.receipts("results/random")
+    assert len(drawn) == 6
+    for receipt in drawn.values():
+        order = audit_order(receipt["record"]["log_sha256"], Beacon(**receipt["seed"]), receipt["record"]["items"])
+        assert [item["key"] for item in receipt["items"]] == [str(i) for i in order[: len(receipt["items"])]]

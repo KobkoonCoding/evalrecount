@@ -41,7 +41,7 @@ uv run --no-sync evalrecount verify receipt.json open-llm-leaderboard-old/detail
 
 To leave the GPU out on Windows, keep `vulkan` and add `--gpu-layers 0` to the `audit` command. The `cpu` build for Windows needs a processor with AVX-512 and crashes without it. On Linux the Vulkan build also needs the system library `libvulkan.so.1`, which Debian and Ubuntu ship as `libvulkan1`. There is no ready-made build for Intel Macs.
 
-**So far the tool has run on Windows 11 only.** Linux and macOS have not been tried yet. If it breaks there, please open an issue.
+**The results in this repository come from one Windows 11 laptop.** The tests pass on Windows, Ubuntu and macOS, but they do not run a model. If it breaks on your system, please open an issue.
 
 `audit` re-runs a score that the first Open LLM Leaderboard published in 2024. On a laptop with an integrated GPU, all six lines took 3 minutes, downloads included, and 7 minutes while the laptop was busy with other work. `audit` printed:
 
@@ -61,6 +61,24 @@ The record has 30 of the same 117 questions right, and only one result differs. 
 `verify` checks the receipt without the model: the questions are the ones the random order gives, and the verdict follows from the answers listed.
 
 The downloads are 90 MB of packages on Windows and a model of 531 MB. To clean up, delete the cloned folder. Models, logs and word tables are in `evalrecount-data` inside it. The packages also stay in uv's own cache, which `uv cache clean` empties for all your projects.
+
+## Old scores drawn at random
+
+These six come from the 200 sets drawn at random from the first Open LLM Leaderboard, the smallest downloads first. Nine were planned, and six were done when the time set in advance was up. All ran on the laptop from ready-made Q8_0 files.
+
+| Model | Announced on ARC-Challenge | Verdict | Log-probabilities |
+|---|---|---|---|
+| boomer-1b | 22.78% | HOLDS | SAME MODEL |
+| TinyMistral248M-Instruct | 24.74% | HOLDS | DIFFERENT MODEL |
+| Qwen1.5-0.5B-Chat_llamafy | 30.63% | HOLDS | SAME MODEL |
+| TinyLlama-1.1B-Remix-V.2 | 33.19% | HOLDS | DIFFERENT MODEL |
+| csg-wukong-1B-sft-dpo | 33.70% | HOLDS | SAME MODEL |
+| coven_tiny_1.1b_32k_orpo | 37.20% | HOLDS | SAME MODEL |
+
+- The first two are at guessing level, where almost any file holds.
+- The weights of TinyLlama-1.1B-Remix-V.2 were replaced on 6 January 2024, one day after the leaderboard measured them. Its owner kept the old file next to the new one.
+- Why TinyMistral248M-Instruct differs is not settled. Its settings ask for a sliding window of 32 tokens, which the engine may not apply.
+- These are small models, so they say nothing about how often larger ones hold. The receipts are in [results/random](results/random).
 
 ## Check a file of your own
 
@@ -82,7 +100,7 @@ For a model newer than the Python bindings, download a [llama.cpp release](https
 
 ## Share a receipt
 
-So far these runs come from one Windows laptop. If you recount a score, please [open an issue](https://github.com/KobkoonCoding/evalrecount/issues/new?template=receipt.md) and attach your receipt, whatever the verdict. A run that broke is just as useful. Anyone can check your receipt with `verify`.
+Every receipt here is the author's own, from one Windows laptop. If you recount a score, please [open an issue](https://github.com/KobkoonCoding/evalrecount/issues/new?template=receipt.md) and attach your receipt, whatever the verdict. A run that broke is just as useful. Anyone can check your receipt with `verify`.
 
 ## Check these results without a model
 
@@ -114,7 +132,7 @@ HOLDS does not rank models. Two models with scores two points apart can both hol
 
 Facts that the record leaves out are listed, and the audit goes on with what the publisher's own files say.
 
-The old leaderboard logs also hold log-probabilities. For those the tool adds SAME MODEL or DIFFERENT MODEL. That limit was set by experiment. On models it had not seen, it was wrong for 3 of 82 repeated runs and 4 of 102 pairs of different models. Those were leaderboard logs against each other. Only Qwen2-0.5B was tried on llama.cpp.
+The old leaderboard logs also hold log-probabilities. For those the tool adds SAME MODEL or DIFFERENT MODEL. That limit was set by experiment. On models it had not seen, it was wrong for 3 of 82 repeated runs and 4 of 102 pairs of different models. Those were leaderboard logs against each other. On llama.cpp only the models in the tables above were tried.
 
 ## Before anything runs
 
