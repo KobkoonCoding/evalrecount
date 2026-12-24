@@ -1,0 +1,18 @@
+evalrecount
+Copyright 2026 Kobkoon Janngam
+
+This product includes software from two other projects, both under the Apache License, Version 2.0.
+The files are unmodified.
+
+evalrecount/_vendor/instruction_following_eval
+  IFEval evaluator. Copyright 2026 The Google Research Authors.
+  https://github.com/google-research/google-research, commit cd1487a47bbe6d08ab025cd7a522ca3da0c79a58
+
+evalrecount/_vendor/ifbench_eval
+  IFBench evaluator. Copyright 2025 Allen Institute for AI. Parts copyright 2023 and 2025 The Google Research Authors.
+  https://github.com/allenai/IFBench, commit 36e538d6c7fd293a810c662db36f2e359f87855d
+
+Benchmark questions are not part of this repository. The tool downloads them from their publishers:
+IFEval questions from the same Google commit, IFBench questions from
+https://huggingface.co/datasets/allenai/IFBench_test (Open Data Commons Attribution License 1.0),
+and ARC-Challenge answers from https://huggingface.co/datasets/allenai/ai2_arc (CC BY-SA 4.0).
