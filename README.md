@@ -41,7 +41,7 @@ uv run --no-sync evalrecount verify receipt.json open-llm-leaderboard-old/detail
 
 To leave the GPU out on Windows, keep `vulkan` and add `--gpu-layers 0` to the `audit` command. The `cpu` build for Windows needs a processor with AVX-512 and crashes without it. On Linux the Vulkan build also needs the system library `libvulkan.so.1`, which Debian and Ubuntu ship as `libvulkan1`. There is no ready-made build for Intel Macs.
 
-**The results in this repository come from one Windows 11 laptop.** The tests pass on Windows, Ubuntu and macOS, but they do not run a model. If it breaks on your system, please open an issue.
+**Scores have been recounted on Windows 11 and on one Linux server without a GPU.** The tests also pass on macOS, but they do not run a model. If it breaks on your system, please open an issue.
 
 `audit` re-runs a score that the first Open LLM Leaderboard published in 2024. On a laptop with an integrated GPU, all six lines took 3 minutes, downloads included, and 7 minutes while the laptop was busy with other work. `audit` printed:
 
@@ -61,6 +61,17 @@ The record has 30 of the same 117 questions right, and only one result differs. 
 `verify` checks the receipt without the model: the questions are the ones the random order gives, and the verdict follows from the answers listed.
 
 The downloads are 90 MB of packages on Windows and a model of 531 MB. To clean up, delete the cloned folder. Models, logs and word tables are in `evalrecount-data` inside it. The packages also stay in uv's own cache, which `uv cache clean` empties for all your projects.
+
+## The same score on another machine
+
+Both runs below used the same model file and the same questions, in the same order. The laptop has an integrated GPU. The Linux server used 6 processor threads and no GPU.
+
+| Score | Laptop | Linux server | Questions with another result |
+|---|---|---|---|
+| LFM2.5-230M on IFBench, 300 questions | 125 right, HOLDS | 125 right, HOLDS | 0 |
+| Qwen2-0.5B on ARC-Challenge, first 117 questions | 31 right, HOLDS after 117 | 29 right, HOLDS after 208 | 2 |
+
+In the IFBench run 21 answers had different words, and none of them changed the result. The receipts are in [results/linux](results/linux).
 
 ## Old scores drawn at random
 
@@ -100,7 +111,7 @@ For a model newer than the Python bindings, download a [llama.cpp release](https
 
 ## Share a receipt
 
-Every receipt here is the author's own, from one Windows laptop. If you recount a score, please [open an issue](https://github.com/KobkoonCoding/evalrecount/issues/new?template=receipt.md) and attach your receipt, whatever the verdict. A run that broke is just as useful. Anyone can check your receipt with `verify`.
+So far every run is the author's own, on a Windows laptop and a Linux server. If you recount a score, please [open an issue](https://github.com/KobkoonCoding/evalrecount/issues/new?template=receipt.md) and attach your receipt, whatever the verdict. A run that broke is just as useful. Anyone can check your receipt with `verify`.
 
 ## Check these results without a model
 

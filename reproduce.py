@@ -30,6 +30,13 @@ def print_receipts(found: dict[str, dict], folder: str = "examples") -> None:
         print(f"   {record['name']}: announced {record['claimed']:.2%}, re-run {rerun}, {verdict['score']} after {verdict['score_items']}{model}   [{folder}/{name}.json]")
 
 
+def print_two_machines(laptop: dict[str, dict], server: dict[str, dict]) -> None:
+    for name, receipt in server.items():
+        pairs = [(first["passed"], second["passed"]) for first, second in zip(laptop[name]["items"], receipt["items"])]
+        changed = sum(first != second for first, second in pairs)
+        print(f"   {receipt['record']['name']}, first {len(pairs)} questions: laptop {sum(first for first, _ in pairs)} right, Linux {sum(second for _, second in pairs)} right, {changed} with another result   [results/linux/{name}.json]")
+
+
 def print_smaller_files(found: dict[str, dict]) -> None:
     print("\n2. Smaller files of one model against its full file, IFBench")
     for other in ("Q8_0", "Q4_0", "Q4_0-8-at-a-time"):
@@ -95,6 +102,8 @@ if __name__ == "__main__":
     found = receipts()
     print("\n1. Re-runs of scores that other people published")
     print_receipts(found)
+    print("\n   The same on a Linux server")
+    print_two_machines(found, receipts("results/linux"))
     print("\n   Old scores drawn at random")
     print_receipts(receipts("results/random"), "results/random")
     print_smaller_files(found)

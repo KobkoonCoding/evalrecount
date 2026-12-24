@@ -32,6 +32,13 @@ def test_every_example_is_printed_with_its_file(capsys):
     assert all(f"[examples/{name}.json]" in printed for name in found)
 
 
+def test_the_runs_on_two_machines_differ_as_the_readme_says(capsys):
+    reproduce.print_two_machines(reproduce.receipts(), reproduce.receipts("results/linux"))
+    printed = capsys.readouterr().out
+    assert "first 300 questions: laptop 125 right, Linux 125 right, 0 with another result" in printed
+    assert "first 117 questions: laptop 31 right, Linux 29 right, 2 with another result" in printed
+
+
 def test_the_random_draw_has_six_receipts_in_the_drand_order():
     drawn = reproduce.receipts("results/random")
     assert len(drawn) == 6
