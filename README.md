@@ -80,10 +80,18 @@ uv run --no-sync evalrecount compare examples/LFM2.5-230M-IFBench.F16.json examp
 
 For a model newer than the Python bindings, download a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) and add `--llama-server path/to/llama-server`.
 
+## Check these results without a model
+
+```
+uv run --no-sync python reproduce.py
+```
+
+It prints each re-run with the receipt it comes from, and simulates 30,000 audits of a score that sits exactly on the limit. It needs no network, and takes less than a minute on a laptop.
+
 ## What it can read
 
 - **IFEval and IFBench item logs** with a hash for every prompt. All ten IFEval and IFBench runs that [AlElG](https://huggingface.co/AlElG) published in December 2026 can be read, for example `AlElG/LFM2.5-230M-IFBench`. When one dataset holds a run with thinking and one without, add `:on` or `:off` to its name.
-- **ARC-Challenge logs of the first Open LLM Leaderboard**, from 2023 and 2024. Of 200 sets drawn at random from the 7,055 that are public, it can read 180. In all 180 the announced score matches its own log.
+- **ARC-Challenge logs of the first Open LLM Leaderboard**, from 2023 and 2024. Of 200 sets drawn at random from the 7,055 that are public, it can read 180. In all 180 the announced score matches its own log. The list is in [results/coverage.json](results/coverage.json).
 
 `uv run --no-sync evalrecount check RECORD` reads a record without a model. It says whether the announced score is the mean of the log, and which facts the record leaves out.
 

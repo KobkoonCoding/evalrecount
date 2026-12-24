@@ -1,0 +1,1547 @@
+{
+ "what": "Can evalrecount read the public logs of the first Open LLM Leaderboard, and does each announced ARC-Challenge score match its own log?",
+ "drawn": "random.Random(39).sample(sorted names of the 7,055 details_* datasets of open-llm-leaderboard-old, 200), 24 December 2026",
+ "population": 7055,
+ "sets": [
+  {
+   "set": "open-llm-leaderboard-old/details_M4-ai__Orca-2.0-Tau-1.8B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.371160409556,
+   "mean": 0.371160409556,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_OpenBuddy__openbuddy-llama2-13b-v11-bf16",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.529863481229,
+   "mean": 0.529863481229,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Xenon1__Xenon-2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.575085324232,
+   "mean": 0.575085324232,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_AlekseyKorshuk__pygmalion-6b-vicuna-chatml",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.40614334471,
+   "mean": 0.40614334471,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Lambent__threebird-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.724402730375,
+   "mean": 0.724402730375,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_MaziyarPanahi__UNA-34Beagles-32K-bf16-v1-GPTQ",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.261092150171,
+   "mean": 0.261092150171,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Yuma42__KangalKhan-HardRuby-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.665529010239,
+   "mean": 0.665529010239,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_opencsg__csg-wukong-1B-sft-dpo-bf16",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.337030716724,
+   "mean": 0.337030716724,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_glaiveai__glaive-coder-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.42662116041,
+   "mean": 0.42662116041,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_222gate__Blurdus-7b-v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.722696245734,
+   "mean": 0.722696245734,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_leveldevai__MarcBeagle-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.731228668942,
+   "mean": 0.731228668942,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_theNovaAI__Supernova-experimental",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.630546075085,
+   "mean": 0.630546075085,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Obrolin__Kesehatan-7B-v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.603242320819,
+   "mean": 0.603242320819,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_mayacinka__yam-jom-7B-slerp",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.726962457338,
+   "mean": 0.726962457338,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ToastyPigeon__smolphin-test-stack-sorted",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.32337883959,
+   "mean": 0.32337883959,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_nbeerbower__strange_3236-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.732081911263,
+   "mean": 0.732081911263,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_KoboldAI__LLaMA2-13B-Estopia",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.621160409556,
+   "mean": 0.621160409556,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_uukuguy__speechless-orca-platypus-coig-lite-4k-0.5e-13b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.580204778157,
+   "mean": 0.580204778157,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Alsebay__Narumashi-11B-v0.9",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.686860068259,
+   "mean": 0.686860068259,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_S-miguel__The-Trinity-Coder-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.693686006826,
+   "mean": 0.693686006826,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_matsuo-lab__weblab-10b-instruction-sft",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.401023890785,
+   "mean": 0.401023890785,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_yam-peleg__Hebrew-Mistral-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.597269624573,
+   "mean": 0.597269624573,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Charlie911__llama2-MultiLoRA-sharegpt-mmlu-drop-ffn-1.0general",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.53156996587,
+   "mean": 0.53156996587,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Undi95__ReMM-SLERP-L2-13B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.609215017065,
+   "mean": 0.609215017065,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_922-CA__Llama-3-natsuki-ddlc-8b-v1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.603242320819,
+   "mean": 0.603242320819,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_DreadPoor__PAIN_LeDestroy-7B-task_arithmetic",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.682593856655,
+   "mean": 0.682593856655,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ajibawa-2023__Python-Code-13B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.587883959044,
+   "mean": 0.587883959044,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_TheBloke__orca_mini_v3_13B-GPTQ",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.619453924915,
+   "mean": 0.619453924915,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_aisquared__dlite-v1-355m",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_speakleash__Bielik-7B-v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.452218430034,
+   "mean": 0.452218430034,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_quantumaikr__llama-2-70b-fb16-orca-chat-10k",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.680887372014,
+   "mean": 0.680887372014,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Deathsquad10__TinyLlama-1.1B-Remix-V.2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.331911262799,
+   "mean": 0.331911262799,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_YeungNLP__firefly-ziya-13b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.553754266212,
+   "mean": 0.553754266212,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_deepseek-ai__deepseek-llm-67b-base",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.654436860068,
+   "mean": 0.654436860068,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_hfl__chinese-alpaca-2-1.3b-rlhf",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.238907849829,
+   "mean": 0.238907849829,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_SanjiWatsuki__Kunoichi-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.686860068259,
+   "mean": 0.686860068259,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_PeanutJar__Mistral-v0.1-PeanutButter-v0.0.0-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.622013651877,
+   "mean": 0.622013651877,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_nkpz__llama2-22b-daydreamer-v3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.560580204778,
+   "mean": 0.560580204778,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CausalLM__35b-beta",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.645051194539,
+   "mean": 0.645051194539,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_bartowski__internlm2-math-20b-llama",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.599829351536,
+   "mean": 0.599829351536,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_allknowingroger__Llama3merge7-15B-MoE",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.616040955631,
+   "mean": 0.616040955631,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_OpenAssistant__pythia-12b-sft-v8-rlhf-2k-steps",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.434300341297,
+   "mean": 0.434300341297,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_haoranxu__ALMA-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.503412969283,
+   "mean": 0.503412969283,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Syed-Hasan-8503__GemmaForge-7B-Slerp",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.30204778157,
+   "mean": 0.30204778157,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_golaxy__gogpt-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.488054607509,
+   "mean": 0.488054607509,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_0-hero__Matter-0.1-7B-boost-DPO-preview",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.64590443686,
+   "mean": 0.64590443686,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_openaccess-ai-collective__manticore-13b-chat-pyg",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_nbeerbower__llama-3-gutenberg-8B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.713310580205,
+   "mean": 0.713310580205,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_BFauber__lora_llama2-13b_10e5_r8_a256",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.598122866894,
+   "mean": 0.598122866894,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_liminerity__m.star.7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.601535836177,
+   "mean": 0.601535836177,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Kukedlc__NeuralKrishna-7B-V2-DPO",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.740614334471,
+   "mean": 0.740614334471,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_jondurbin__bagel-dpo-8x7b-v0.2",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_jondurbin__nontoxic-bagel-34b-v0.2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.724402730375,
+   "mean": 0.724402730375,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_chargoddard__platypus-2-22b-relora",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_jondurbin__bagel-8b-v1.0",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.654436860068,
+   "mean": 0.654436860068,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_quantumaikr__llama-2-70b-fb16-guanaco-1k",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.704778156997,
+   "mean": 0.704778156997,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_kimdeokgi__dpo_model_test1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.656996587031,
+   "mean": 0.656996587031,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Weyaxi__Stellaris-internlm2-20b-r512",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.638225255973,
+   "mean": 0.638225255973,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_timpal0l__Mistral-7B-v0.1-flashback-v2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.571672354949,
+   "mean": 0.571672354949,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ShenaoZhang__0.001_idpo_iter_3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.637372013652,
+   "mean": 0.637372013652,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_upstage__Llama-2-70b-instruct-1024",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_RWKV__rwkv-4-3b-pile",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.360068259386,
+   "mean": 0.360068259386,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Xwin-LM__XwinCoder-34B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.51023890785,
+   "mean": 0.51023890785,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_liuchanghf__bloomz3b-winogrande-pretrain",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.340443686007,
+   "mean": 0.340443686007,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_TheSkullery__llama-3-cat-8b-instruct",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.59385665529,
+   "mean": 0.59385665529,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_chargoddard__average-dolphin-8x7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.686006825939,
+   "mean": 0.686006825939,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Gille__StrangeMerges_17-7B-dare_ties",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.66638225256,
+   "mean": 0.66638225256,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_elinas__Llama-3-15B-Instruct-ft-v2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.613481228669,
+   "mean": 0.613481228669,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_allknowingroger__Mistralchat-7B-slerp",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.684300341297,
+   "mean": 0.684300341297,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ChaoticNeutrals__Cookie_7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.697098976109,
+   "mean": 0.697098976109,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_KnutJaegersberg__Deita-2b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.447098976109,
+   "mean": 0.447098976109,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_SF-Foundation__TextBase-7B-v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.738907849829,
+   "mean": 0.738907849829,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_maywell__TinyLlama-MoE-Chat-0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.34385665529,
+   "mean": 0.34385665529,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_raidhon__coven_tiny_1.1b_32k_orpo_alpha",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.372013651877,
+   "mean": 0.372013651877,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Replete-AI__Mistral-11b-v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.622013651877,
+   "mean": 0.622013651877,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_NLUHOPOE__test-case-3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.577645051195,
+   "mean": 0.577645051195,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_stabilityai__StableBeluga2",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_mlabonne__Monarch-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.730375426621,
+   "mean": 0.730375426621,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_openchat__openchat-3.5-0106-gemma",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.646757679181,
+   "mean": 0.646757679181,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_mrfakename__TinyLlama-Mistral",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.238054607509,
+   "mean": 0.238054607509,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_xriminact__TarsDolly",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.593003412969,
+   "mean": 0.593003412969,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Delcos__NATE-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.609215017065,
+   "mean": 0.609215017065,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Zangs3011__gpt2_137m_DolphinCoder",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.21843003413,
+   "mean": 0.21843003413,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_upstage__SOLAR-0-70b-16bit",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.710750853242,
+   "mean": 0.710750853242,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_pankajmathur__orca_mini_v4_8b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.580204778157,
+   "mean": 0.580204778157,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_budecosystem__boomer-1b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.227815699659,
+   "mean": 0.227815699659,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_deepseek-ai__deepseek-coder-6.7b-base",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.370307167235,
+   "mean": 0.370307167235,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CultriX__MoNeuTrix-7B-v1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.72866894198,
+   "mean": 0.72866894198,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_adamo1139__Yi-34B-AEZAKMI-v1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.643344709898,
+   "mean": 0.643344709898,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Aspik101__vicuna-7b-v1.3-instruct-pl-lora_unload",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.480375426621,
+   "mean": 0.480375426621,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_AI-Sweden-Models__gpt-sw3-1.3b-instruct",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.309726962457,
+   "mean": 0.309726962457,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ontocord__phi-3-22b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.675767918089,
+   "mean": 0.675767918089,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_openlm-research__open_llama_3b",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_lvkaokao__llama2-7b-hf-chat-lora-v2",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_adonlee__LLaMA_2_13B_SFT_v0",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.620307167235,
+   "mean": 0.620307167235,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_0x7194633__fialka-13B-v3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.309726962457,
+   "mean": 0.309726962457,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_jikaixuan__test",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.622866894198,
+   "mean": 0.622866894198,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_hakurei__mommygpt-3B",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ibndias__Nous-Hermes-2-MoE-2x34B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.66638225256,
+   "mean": 0.66638225256,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_liminerity__Blur-7B-slerp-v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.68771331058,
+   "mean": 0.68771331058,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Weyaxi__Nous-Hermes-2-SUS-Chat-2x34B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.668088737201,
+   "mean": 0.668088737201,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_monology__mixtral-soup",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.23976109215,
+   "mean": 0.23976109215,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_FelixChao__vicuna-7B-chemical",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_varox34__Bio-Saul-Dolphin-Beagle-Breadcrumbs",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.486348122867,
+   "mean": 0.486348122867,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_princeton-nlp__Sheared-LLaMA-1.3B-ShareGPT",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.339590443686,
+   "mean": 0.339590443686,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_freewheelin__free-evo-qwen72b-v0.8-re",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.798634812287,
+   "mean": 0.798634812287,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_jsfs11__MixtureofMerges-MoE-v2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.724402730375,
+   "mean": 0.724402730375,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_MaziyarPanahi__YamshadowStrangemerges_32_Experiment24Ognoexperiment27",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.733788395904,
+   "mean": 0.733788395904,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Eric111__Mistral-7B-Instruct-v0.2_openchat-3.5-0106",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.656996587031,
+   "mean": 0.656996587031,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_facebook__xglm-564M",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_alvarobartt__mistral-7b-orpo-alignment-handbook",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.62457337884,
+   "mean": 0.62457337884,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_lex-hue__Delexa-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.682593856655,
+   "mean": 0.682593856655,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Locutusque__Hyperion-1.5-Mistral-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.604948805461,
+   "mean": 0.604948805461,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_dhmeltzer__Llama-2-13b-hf-ds_wiki_1024_full_r_64_alpha_16",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.590443686007,
+   "mean": 0.590443686007,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_togethercomputer__RedPajama-INCITE-Chat-7B-v0.1",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_v1olet__v1olet_merged_dpo_7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.713310580205,
+   "mean": 0.713310580205,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Minami-su__Qwen1.5-0.5B-Chat_llamafy",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.306313993174,
+   "mean": 0.306313993174,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_yeontaek__llama-2-70B-ensemble-v3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.685153583618,
+   "mean": 0.685153583618,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_nlpguy__StarFusion-alpha2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.633105802048,
+   "mean": 0.633105802048,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_NeverSleep__Noromaid-7b-v0.1.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.622013651877,
+   "mean": 0.622013651877,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_FredrikBL__test-dare",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.64590443686,
+   "mean": 0.64590443686,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_failspy__Llama-3-8B-Instruct-abliterated",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.514505119454,
+   "mean": 0.514505119454,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CultriX__NeuralTrix-bf16",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.72866894198,
+   "mean": 0.72866894198,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_jondurbin__airoboros-l2-13b-gpt4-m2.0",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.592150170648,
+   "mean": 0.592150170648,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_sethuiyer__Aika-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.653583617747,
+   "mean": 0.653583617747,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_cloudyu__Mixtral_7Bx2_MoE",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.712457337884,
+   "mean": 0.712457337884,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_TeeZee__Xwin-LM-70B-V0.1_Jannie",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.711604095563,
+   "mean": 0.711604095563,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_dddsaty__Open_Ko_SOLAR_DPO_Merge_v0.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.551194539249,
+   "mean": 0.551194539249,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_wenbopan__Faro-Yi-9B-DPO",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.641638225256,
+   "mean": 0.641638225256,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_BreadAi__MusePy-1-2",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_shitshow123__moe_scratch",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.226962457338,
+   "mean": 0.226962457338,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Walmart-the-bag__Solar-10.7B-Cato",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.686860068259,
+   "mean": 0.686860068259,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_appvoid__palmer-002.5",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.37542662116,
+   "mean": 0.37542662116,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_h2oai__h2ogpt-gm-oasst1-en-1024-20b",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_TheBloke__Kimiko-13B-fp16",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Technoculture__mtor-2x7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.55204778157,
+   "mean": 0.55204778157,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Locutusque__Hercules-2.0-Mistral-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.610921501706,
+   "mean": 0.610921501706,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_mrm8488__mistral-7b-ft-h4-no_robots_instructions",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_andrijdavid__Macaroni-7b-Tied",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.72866894198,
+   "mean": 0.72866894198,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_MSL7__INEX16-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.731228668942,
+   "mean": 0.731228668942,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_kreimben__CodeMind-gemma-2b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.418088737201,
+   "mean": 0.418088737201,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Henk717__airochronos-33B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.644197952218,
+   "mean": 0.644197952218,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_wenbopan__Faro-Yi-34B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.665529010239,
+   "mean": 0.665529010239,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_TheBloke__Mixtral-8x7B-v0.1-GPTQ",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.651877133106,
+   "mean": 0.651877133106,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_FelixChao__ShadowNeural-7B-v1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.7295221843,
+   "mean": 0.7295221843,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_conceptofmind__LLongMA-2-7b-16k",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.522184300341,
+   "mean": 0.522184300341,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_maldv__badger-zeta-l3-4x8b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.675767918089,
+   "mean": 0.675767918089,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ICBU-NPU__FashionGPT-70B-V1.1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.717576791809,
+   "mean": 0.717576791809,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Weyaxi__Stellaris-internlm2-20b-r256",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.610921501706,
+   "mean": 0.610921501706,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_LordNoah__Alpaca-tuned-gpt2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.265358361775,
+   "mean": 0.265358361775,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Kukedlc__Neural-4-QA-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.724402730375,
+   "mean": 0.724402730375,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_togethercomputer__GPT-JT-6B-v0",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_DataLinguistic__DataLinguistic-34B-V1.0",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.276450511945,
+   "mean": 0.276450511945,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_euclaise__Ferret-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.622866894198,
+   "mean": 0.622866894198,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Alsebay__Narumashi-11B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.692832764505,
+   "mean": 0.692832764505,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ResplendentAI__Asherah_7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.681740614334,
+   "mean": 0.681740614334,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CausalLM__34b-beta",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.705631399317,
+   "mean": 0.705631399317,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_beomi__llama-2-ko-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.484641638225,
+   "mean": 0.484641638225,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CreitinGameplays__ConvAI-9b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.575085324232,
+   "mean": 0.575085324232,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_wannaphong__hf_checkpoint2_01052024",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.249146757679,
+   "mean": 0.249146757679,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CausalLM__72B-preview-llamafied-qwen-llamafy",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.651877133106,
+   "mean": 0.651877133106,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_elinas__chronos-70b-v2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.680887372014,
+   "mean": 0.680887372014,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_SC56__Mistral-7B-sumz-dpo-5h",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.726962457338,
+   "mean": 0.726962457338,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Kquant03__NeuralTrix-7B-dpo-relaser",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.713310580205,
+   "mean": 0.713310580205,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Steelskull__Lumosia-MoE-4x10.7",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.683447098976,
+   "mean": 0.683447098976,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_FelixChao__ShadowNeural-7B-ORPO",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.667235494881,
+   "mean": 0.667235494881,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Locutusque__LocutusqueXFelladrin-TinyMistral248M-Instruct",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.247440273038,
+   "mean": 0.247440273038,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_lvkaokao__llama2-7b-hf-chat-lora",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_PathFinderKR__Waktaverse-Llama-3-KO-8B-Instruct",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.587883959044,
+   "mean": 0.587883959044,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_ToastyPigeon__smolphin-test1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.32252559727,
+   "mean": 0.32252559727,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_vishesht27__22-Neuro_Model",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.491467576792,
+   "mean": 0.491467576792,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_automerger__Inex12Yamshadow-7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.724402730375,
+   "mean": 0.724402730375,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_freecs__ThetaWave-7B-v1",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.668941979522,
+   "mean": 0.668941979522,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_bardsai__jaskier-7b-dpo-v3.3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.722696245734,
+   "mean": 0.722696245734,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_synapsoft__Llama-2-7b-hf-flan2022-1.2M",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.232935153584,
+   "mean": 0.232935153584,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_DreadPoor__EveryNight-7B-slerp",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.700511945392,
+   "mean": 0.700511945392,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Enno-Ai__ennodata-raw-pankajmathur-13b-peft",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.619453924915,
+   "mean": 0.619453924915,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_llmixer__BigWeave-v20-110b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.681740614334,
+   "mean": 0.681740614334,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_DrNicefellow__GPT-2-Large-40k-steps",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.22866894198,
+   "mean": 0.22866894198,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_BFauber__opt125m_10e5_40ep",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.242320819113,
+   "mean": 0.242320819113,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Menouar__phi-2-basic-maths",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.558020477816,
+   "mean": 0.558020477816,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_CHIH-HUNG__llama-2-13b-huangyt_FINETUNE2_3w-q_k_v_o_proj",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.585324232082,
+   "mean": 0.585324232082,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_MBZUAI__LaMini-GPT-774M",
+   "ok": false,
+   "why": "this set has no ARC-Challenge log"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_FPHam__Free_Sydney_13b_HF",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.59385665529,
+   "mean": 0.59385665529,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Azure99__blossom-v4-mistral-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.620307167235,
+   "mean": 0.620307167235,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_KoboldAI__Mistral-7B-Erebus-v3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.598976109215,
+   "mean": 0.598976109215,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Ramikan-BR__tinyllama-coder-py-4bit-v3",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.293515358362,
+   "mean": 0.293515358362,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_TFLai__Ensemble5-Platypus2-13B-QLora-0.80-epoch",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.597269624573,
+   "mean": 0.597269624573,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Undi95__CreativityEngine",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.593003412969,
+   "mean": 0.593003412969,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_KnutJaegersberg__Deacon-1_8b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.337030716724,
+   "mean": 0.337030716724,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_KoboldAI__OPT-2.7B-Nerybus-Mix",
+   "ok": false,
+   "why": "the record has no field 'config_general', so this tool cannot read it"
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Gryphe__MythoMix-L2-13b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.610921501706,
+   "mean": 0.610921501706,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_hongzoh__Yi-6B_Open-Platypus-v2",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.499146757679,
+   "mean": 0.499146757679,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_theBodhiTree__theBodhiTree-Zephyr-Gamma-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.296075085324,
+   "mean": 0.296075085324,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_Kukedlc__NeuralMergeTest-001",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.733788395904,
+   "mean": 0.733788395904,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_core-3__kuno-dogpark-7b",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.71843003413,
+   "mean": 0.71843003413,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_wenbopan__Faro-Yi-34B-200K",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.665529010239,
+   "mean": 0.665529010239,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_MaziyarPanahi__Llama-3-8B-Instruct-v0.7",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.653583617747,
+   "mean": 0.653583617747,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_player1537__dolphinette",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.249146757679,
+   "mean": 0.249146757679,
+   "match": true
+  },
+  {
+   "set": "open-llm-leaderboard-old/details_R136a1__InfinityKumon-2x7B",
+   "ok": true,
+   "items": 1172,
+   "claimed": 0.696245733788,
+   "mean": 0.696245733788,
+   "match": true
+  }
+ ]
+}
