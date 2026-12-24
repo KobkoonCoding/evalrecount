@@ -123,10 +123,10 @@ def command_audit(args) -> int:
     if "model" in verdict:
         print(f"log-probabilities against the log: {verdict['model']}")
     print(f"VERDICT {verdict['score']} after {verdict['score_items']} of {len(record.items)} items -> {out}")
-    if verdict["score_items"] == len(record.items):
-        away = verdicts.answers_from_the_other_verdict(sum(item.passed for item in record.items), done["passed"], len(record.items))
+    if done["run"] == len(record.items):
+        away = verdicts.answers_from_the_limit(sum(item.passed for item in record.items), done["passed"], len(record.items))
         if away <= CLOSE_CALL * len(record.items):
-            print(f"close call: {away} other answer{'s' if away > 1 else ''} would have given the other verdict, and a different --slots can change that many")
+            print(f"close call: {away} other answer{'s' if away > 1 else ''} would have put the full count across the limit, and a different --slots can change that many")
     return 0
 
 

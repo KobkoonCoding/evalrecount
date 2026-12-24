@@ -33,4 +33,4 @@ def test_two_runs_of_the_4_bit_file_fall_on_either_side_of_the_limit():
     runs = {path.stem.rpartition(".Q4_0")[2]: json.loads(path.read_text("utf-8")) for path in RECEIPTS if ".Q4_0" in path.name}
     assert {(run["stack"]["slots"], run["outcomes"]["passed"], run["verdict"]["score"]) for run in runs.values()} == {
         (16, 111, "NOT REPRODUCED ON THIS STACK"), (8, 112, "HOLDS")}
-    assert [verdicts.answers_from_the_other_verdict(120, passed, 300) for passed in (110, 111, 112, 125)] == [2, 1, 1, 14]
+    assert [verdicts.answers_from_the_limit(120, passed, 300) for passed in (110, 111, 112, 125)] == [2, 1, 1, 14]

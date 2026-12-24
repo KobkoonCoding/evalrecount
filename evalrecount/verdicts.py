@@ -29,8 +29,8 @@ def score(log: Sequence[bool], rerun: Sequence[bool], population: int, margin: f
     return {Side.ABOVE: Score.HOLDS, Side.BELOW: Score.NOT_REPRODUCED, Side.OPEN: Score.CANNOT_TELL}[side], used
 
 
-def answers_from_the_other_verdict(log_passed: int, passed: int, items: int, margin: float = MARGIN) -> int:
-    """After a full run: how many answers would have to change for the other verdict. Batch size alone can change one."""
+def answers_from_the_limit(log_passed: int, passed: int, items: int, margin: float = MARGIN) -> int:
+    """After a full run: how many answers would have to change to cross the limit. Batch size alone can change one."""
     most_that_fails = floor(log_passed - margin * items + 1e-9)
     return passed - most_that_fails if passed > most_that_fails else most_that_fails + 1 - passed
 
