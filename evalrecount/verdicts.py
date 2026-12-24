@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from enum import Enum
+from math import floor
 from typing import Sequence
 
 from .sequential import Side, mean_side
@@ -26,6 +27,12 @@ def score(log: Sequence[bool], rerun: Sequence[bool], population: int, margin: f
     """Would a full re-run on this stack score more than claim - margin?"""
     side, used = mean_side([(int(new) - int(old) + 1) / 2 for old, new in zip(log, rerun)], population, (1 - margin) / 2, alpha)
     return {Side.ABOVE: Score.HOLDS, Side.BELOW: Score.NOT_REPRODUCED, Side.OPEN: Score.CANNOT_TELL}[side], used
+
+
+def answers_from_the_other_verdict(log_passed: int, passed: int, items: int, margin: float = MARGIN) -> int:
+    """After a full run: how many answers would have to change for the other verdict. Batch size alone can change one."""
+    most_that_fails = floor(log_passed - margin * items + 1e-9)
+    return passed - most_that_fails if passed > most_that_fails else most_that_fails + 1 - passed
 
 
 def model(distances: Sequence[float], population: int, limit: float = SAME_MODEL_DISTANCE, alpha: float = 0.05) -> tuple[Model, int]:

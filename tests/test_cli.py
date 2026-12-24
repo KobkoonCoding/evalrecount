@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from evalrecount import cli, files
-from evalrecount.record import Item, Record
+from evalrecount.record import Item, Outcome, Record
 
 
 @pytest.fixture
@@ -34,6 +34,20 @@ def test_missing_bindings_are_reported_before_the_model_is_downloaded(monkeypatc
     monkeypatch.setitem(sys.modules, "llama_cpp", None)
     assert cli.main(["audit", "someone/toy", "--model", "a/b/c.gguf", "--offline"]) == 2
     assert "llama-cpp-python is not installed" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("right, says", [(47, "close call: 1 other answer would"), (48, "close call: 1 other answer would"), (60, None)])
+def test_a_verdict_that_hangs_on_one_answer_says_so(tmp_path, monkeypatch, capsys, right, says):
+    monkeypatch.chdir(tmp_path)
+    record = Record("toy", "someone/toy", "c" * 40, "accuracy", 0.5, tuple(Item(str(i), i < 50) for i in range(100)), "0" * 64, 1_700_000_000)
+    source = SimpleNamespace(record=record, runner=lambda machine: lambda keys: (Outcome(int(key) < right, key) for key in keys))
+    model = tmp_path / "toy.gguf"
+    model.write_bytes(b"")
+    monkeypatch.setattr(cli, "open_source", lambda name, data: source)
+    monkeypatch.setattr(cli, "_engine_name", lambda server: "toy")
+    assert cli.main(["audit", "someone/toy", "--model", str(model), "--offline", "--full"]) == 0
+    printed = capsys.readouterr().out
+    assert says in printed if says else "close call" not in printed
 
 
 def test_a_second_receipt_does_not_replace_the_first(tmp_path, monkeypatch):

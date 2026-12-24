@@ -12,9 +12,10 @@ You name a record, which is a published score with the result of every question,
 |---|---|---|
 | Full, 16-bit | 41.67% | HOLDS |
 | 8-bit (Q8_0) | 41.67% | HOLDS |
-| 4-bit (Q4_0) | 37.00% | NOT REPRODUCED ON THIS STACK |
+| 4-bit (Q4_0), 16 questions at a time | 37.00% | NOT REPRODUCED ON THIS STACK |
+| 4-bit (Q4_0), 8 questions at a time | 37.33% | HOLDS |
 
-The 4-bit file is 4.7 points below the full one, with a 95% interval from 0.5 to 8.9. Its verdict is right at the limit: one more right answer would have given HOLDS. This is one model and one benchmark. The commands are under [Check a file of your own](#check-a-file-of-your-own), and the receipts are in [examples](examples).
+The 4-bit file is right at the limit, where one answer decides the verdict. Changing how many questions run at the same time was enough to change one. When that is so, the tool prints "close call". The 4-bit file scored 4.7 and 4.3 points below the full one, with 95% intervals from 0.5 to 8.9 and from -0.1 to 8.8. So 300 questions do not settle how much it loses. The full and the 8-bit file ran 16 questions at a time. This is one model and one benchmark. The commands are under [Check a file of your own](#check-a-file-of-your-own), and the receipts are in [examples](examples).
 
 ## Try it
 
@@ -63,7 +64,7 @@ The downloads are 90 MB of packages on Windows and a model of 531 MB. To clean u
 
 ## Check a file of your own
 
-The record is the name of a dataset on Hugging Face. The model is a GGUF file on your machine, or `owner/repo/file` on Hugging Face. This is the 4-bit row of the table at the top:
+The record is the name of a dataset on Hugging Face. The model is a GGUF file on your machine, or `owner/repo/file` on Hugging Face. This is the first 4-bit row of the table at the top. For the second, add `--slots 8`.
 
 ```
 uv run --no-sync evalrecount audit AlElG/LFM2.5-230M-IFBench --model LiquidAI/LFM2.5-230M-GGUF/LFM2.5-230M-Q4_0.gguf --full --out receipt-q4.json
@@ -129,9 +130,10 @@ A checker can still hide an audit they did not like. No tool can see that.
 - A model that was trained on the questions.
 - Which model the publisher really ran, when the record holds no log-probabilities. The tool checks your file, not theirs. A different model with the same score gets HOLDS.
 - Padding smaller than the 3-point margin.
+- Which side of the limit a score is on when one or two answers decide it. Another batch size or machine can change those.
 - A receipt invented by the checker. A second person has to run the audit.
 
-How many questions an audit needs varies. In the examples, HOLDS was clear after 105, 181 and 243 of 300 questions on IFBench, 181 of 541 on IFEval and 117 of 1,172 on ARC-Challenge. All but the last then ran to the end because of `--full`. The verdict on the 4-bit file needed all 300.
+How many questions an audit needs varies. In the examples, HOLDS was clear after 105, 181 and 243 of 300 questions on IFBench, 181 of 541 on IFEval and 117 of 1,172 on ARC-Challenge. All but the last then ran to the end because of `--full`. The two runs of the 4-bit file needed all 300.
 
 ## License
 
