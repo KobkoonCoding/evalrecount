@@ -142,6 +142,7 @@ A checker can still hide an audit they did not like. No tool can see that.
 - A model that was trained on the questions.
 - Which model the publisher really ran, when the record holds no log-probabilities. The tool checks your file, not theirs. A different model with the same score gets HOLDS.
 - Padding smaller than the 3-point margin.
+- Whether a score at guessing level means anything. With four choices, almost any model file scores near 25%, so a score near 25% holds for almost any file. For the old leaderboard logs, read the line about log-probabilities too.
 - Which side of the limit a score is on when one or two answers decide it. Another batch size or machine can change those.
 - A receipt invented by the checker. A second person has to run the audit.
 
