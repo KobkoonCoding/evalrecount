@@ -36,6 +36,15 @@ def test_missing_bindings_are_reported_before_the_model_is_downloaded(monkeypatc
     assert "llama-cpp-python is not installed" in capsys.readouterr().err
 
 
+def test_bindings_that_do_not_load_are_not_called_missing(tmp_path, monkeypatch):
+    """Some server builds of Python have no _ctypes, which the bindings need."""
+    (tmp_path / "llama_cpp.py").write_text("import a_module_this_python_lacks", "utf-8")
+    monkeypatch.delitem(sys.modules, "llama_cpp", raising=False)
+    monkeypatch.syspath_prepend(tmp_path)
+    with pytest.raises(RuntimeError, match="installed but does not load: No module named 'a_module_this_python_lacks'"):
+        cli._engine_name(None)
+
+
 @pytest.mark.parametrize("right, says", [(47, "close call: 1 other answer would"), (48, "close call: 1 other answer would"), (60, None)])
 def test_a_full_count_next_to_the_limit_says_so(tmp_path, monkeypatch, capsys, right, says):
     monkeypatch.chdir(tmp_path)

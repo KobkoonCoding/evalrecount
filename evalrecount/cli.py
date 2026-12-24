@@ -84,7 +84,9 @@ def _engine_name(server: Path | None) -> str:
     if server is None:
         try:
             import llama_cpp  # noqa: F401
-        except ModuleNotFoundError:
+        except ModuleNotFoundError as error:
+            if error.name != "llama_cpp":  # it is installed, but this Python lacks something it needs
+                raise RuntimeError(f"llama-cpp-python is installed but does not load: {error}") from error
             raise RuntimeError("llama-cpp-python is not installed; the readme has the install line, or use --llama-server") from None
         return f"llama-cpp-python {version('llama-cpp-python')}"
     said = subprocess.run([str(server), "--version"], capture_output=True, text=True, timeout=60)
