@@ -1,12 +1,18 @@
 """Public logs of the first Open LLM Leaderboard, 2023 to 2024."""
 from __future__ import annotations
 
+import json
 import urllib.parse
 from pathlib import Path
 
 from ..files import HUB, fetch, read_json, sha256
 from ..record import Item, Outcome, Record, RecordError
 from . import Dataset, Machine, Runner
+
+
+def _numbers(row: dict) -> dict:
+    """Some logs hold every column as text, and to Python the text "0.0" is true."""
+    return {name: json.loads(value) if isinstance(value, str) and name != "example" else value for name, value in row.items()}
 
 
 class OldLeaderboardArc:
@@ -27,7 +33,7 @@ class OldLeaderboardArc:
         rows = pq.read_table(local, columns=["example", "input_tokens", "cont_tokens", "padded", "predictions", "metrics" if nested else "acc_norm"]).to_pylist()
         answers = pq.read_table(fetch(self.ANSWERS, data / "arc_answers.parquet")).to_pylist()
         self.answers = {f"Question: {a['question'].strip()}\nAnswer:": a for a in answers}
-        self.rows = {str(i): row for i, row in enumerate(rows)}
+        self.rows = {str(i): _numbers(row) for i, row in enumerate(rows)}
         config = result["config_general"]
         self.record = Record(
             name=f"{config['model_name']} on ARC-Challenge",
