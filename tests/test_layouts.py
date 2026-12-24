@@ -27,7 +27,8 @@ def dataset(folder, files):
 
 
 def lines(rows):
-    return "".join(json.dumps(row) + "\n" for row in rows)
+    """Every row holds a character that is a line end to Python and not to JSON."""
+    return "".join(json.dumps(row | {"note": "one\u2028two"}, ensure_ascii=False) + "\n" for row in rows)
 
 
 def methods_layout():

@@ -49,10 +49,11 @@ class Engine:
         self._bos = lc.llama_vocab_get_text(self._vocab, lc.llama_vocab_bos(self._vocab)).decode()
 
     def close(self) -> None:
-        """llama.cpp logs while it shuts down, so its log callback must outlive the context."""
+        """llama.cpp logs while it shuts down, so its log callback must outlive the context. After that it gets its own back."""
         lc.llama_batch_free(self._batch)
         lc.llama_free(self._context)
         lc.llama_model_free(self._model)
+        lc.llama_log_set(lc.llama_log_callback(), ctypes.c_void_p(0))
 
     def prompt_tokens(self, prompt: str) -> list[int]:
         text = self._template.render(messages=[{"role": "user", "content": prompt}], add_generation_prompt=True, bos_token=self._bos, **self._template_values).encode()

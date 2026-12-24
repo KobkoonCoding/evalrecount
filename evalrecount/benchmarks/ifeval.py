@@ -18,17 +18,9 @@ VERDICTS = "strict"
 INPUT_URL = f"https://raw.githubusercontent.com/google-research/google-research/{REVISION}/instruction_following_eval/data/input_data.jsonl"
 
 
-def _sentence_model():
-    """The evaluator asks NLTK for a pickled sentence model. The same model ships as plain tables, which NLTK now requires."""
-    try:
-        nltk.data.find("tokenizers/punkt_tab/english/")
-    except LookupError:
-        nltk.download("punkt_tab", quiet=True)
-    return nltk.tokenize.PunktTokenizer("english")
-
-
 def load_inputs(data: Path, expected_sha256: str) -> dict[str, Example]:
-    sentences = _sentence_model()
+    """The evaluator asks NLTK for a pickled sentence model. The same model ships as plain tables, which NLTK now requires."""
+    sentences = nltk.tokenize.PunktTokenizer("english")
     instructions_util._get_sentence_tokenizer = lambda: sentences
     path = fetch(INPUT_URL, data / "inputs" / "ifeval.jsonl")
     require_file(path, expected_sha256)

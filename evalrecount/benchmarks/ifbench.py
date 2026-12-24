@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from ..files import fetch
+from ..files import fetch, read_json_lines
 from . import Example, by_prompt, require_file
 
 REVISION = "36e538d6c7fd293a810c662db36f2e359f87855d"
@@ -42,7 +42,7 @@ def load_inputs(data: Path, expected_sha256: str) -> dict[str, Example]:
         partial.write_bytes("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows).encode())
         partial.replace(lines)
     require_file(lines, expected_sha256)
-    return by_prompt(_example(json.loads(line)) for line in lines.read_text("utf-8").splitlines())
+    return by_prompt(_example(row) for row in read_json_lines(lines))
 
 
 def _example(row: dict) -> Example:

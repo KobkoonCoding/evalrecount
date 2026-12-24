@@ -1,12 +1,12 @@
 # evalrecount
 
-Re-run a published benchmark score on your own machine. Get a verdict with a stated error limit.
+Re-run a published benchmark score on your own machine. Get a verdict, and a limit on how often such a verdict is wrong.
 
-You give it a published record that lists the result of every question, and a local copy of the model. It re-runs questions in a random order, compares each result with the record, and stops when the evidence is enough.
+You name a record, which is a published score with the result of every question, and a model file. The tool re-runs the questions in a random order, compares each result with the record, and stops when the evidence is enough.
 
-## What does a 4-bit file cost?
+## How much score does a 4-bit file lose?
 
-[AlElG](https://huggingface.co/AlElG), an independent evaluator, measured LFM2.5-230M at 40.00% on IFBench and published every result. The maker's own card says 38.40%. Here are three files of that model against AlElG's record, on one laptop, all 300 questions:
+[AlElG](https://huggingface.co/AlElG), an independent evaluator, measured LFM2.5-230M at 40.00% on [IFBench](https://github.com/allenai/IFBench), a test of following instructions, and published every result. The maker's own card says 38.40%. Here are three files of that model against AlElG's record, on one laptop, all 300 questions:
 
 | File | Re-run | Verdict |
 |---|---|---|
@@ -14,46 +14,77 @@ You give it a published record that lists the result of every question, and a lo
 | 8-bit (Q8_0) | 41.67% | HOLDS |
 | 4-bit (Q4_0) | 37.00% | NOT REPRODUCED ON THIS STACK |
 
-The 4-bit file is 4.7 points below the full one, with a 95% interval from 0.5 to 8.9. Its verdict is right at the limit: one more right answer would have given HOLDS. This is one model and one benchmark. Each row is one command:
-
-```
-evalrecount audit AlElG/LFM2.5-230M-IFBench --model LiquidAI/LFM2.5-230M-GGUF/LFM2.5-230M-Q4_0.gguf --full --out q4.json
-```
-
-`evalrecount compare full.json q4.json` prints the difference. The receipts are in [examples](examples).
+The 4-bit file is 4.7 points below the full one, with a 95% interval from 0.5 to 8.9. Its verdict is right at the limit: one more right answer would have given HOLDS. This is one model and one benchmark. The commands are under [Check a file of your own](#check-a-file-of-your-own), and the receipts are in [examples](examples).
 
 ## Try it
 
+You need [git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/getting-started/installation/). These commands are the same in PowerShell and in a Linux or macOS shell.
+
 ```
-uv venv env --python 3.12
-uv pip install --python env . llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/vulkan
-env/Scripts/evalrecount audit open-llm-leaderboard-old/details_Qwen__Qwen2-0.5B --model mradermacher/Qwen2-0.5B-GGUF/Qwen2-0.5B.Q8_0.gguf
-env/Scripts/evalrecount verify receipt.json open-llm-leaderboard-old/details_Qwen__Qwen2-0.5B
+git clone https://github.com/KobkoonCoding/evalrecount
+cd evalrecount
+uv venv --python 3.12
+uv pip install . llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/vulkan
+uv run --no-sync evalrecount audit open-llm-leaderboard-old/details_Qwen__Qwen2-0.5B --model mradermacher/Qwen2-0.5B-GGUF/Qwen2-0.5B.Q8_0.gguf
+uv run --no-sync evalrecount verify receipt.json open-llm-leaderboard-old/details_Qwen__Qwen2-0.5B
 ```
 
-This wheel runs on Vulkan GPUs and on plain CPUs, on Windows and Linux. On a Mac with Apple silicon, put `metal` in place of `vulkan` in the address. Outside Windows the programs are in `env/bin`. So far the tool has run on Windows 11 only. Linux and macOS are not tried yet.
+`vulkan`, at the end of the `uv pip install` line, has to fit your machine:
 
-On a laptop with an integrated GPU this took 3 minutes from an empty folder, downloads included. It printed:
+| Machine | Last word of the address |
+|---|---|
+| Windows | `vulkan` |
+| Linux with a GPU (Intel, AMD or NVIDIA) | `vulkan` |
+| Linux without a GPU, or on ARM | `cpu` |
+| Mac with Apple silicon | `metal` |
+
+To leave the GPU out on Windows, keep `vulkan` and add `--gpu-layers 0` to the `audit` command. The `cpu` build for Windows needs a processor with AVX-512 and crashes without it. On Linux the Vulkan build also needs the system library `libvulkan.so.1`, which Debian and Ubuntu ship as `libvulkan1`. There is no ready-made build for Intel Macs.
+
+**So far the tool has run on Windows 11 only.** Linux and macOS have not been tried yet. If it breaks there, please open an issue.
+
+`audit` re-runs a score that the first Open LLM Leaderboard published in 2024. On a laptop with an integrated GPU, all six lines took 3 minutes, downloads included, and 7 minutes while the laptop was busy with other work. `audit` printed:
 
 ```
 Qwen/Qwen2-0.5B on ARC-Challenge: announced 31.91%, log mean 31.91%, 1172 items
 not stated in the record: model revision, hash of the weights, answer key
 model file: not checked, because the record gives no hash of the weights
+engine: llama-cpp-python 0.3.38, GPU layers: 99
 ...
 re-run: 31 of 117 items passed, 72 s
-VERDICT HOLDS, SAME MODEL after 117 of 1172 items -> receipt.json
+log-probabilities against the log: SAME MODEL
+VERDICT HOLDS after 117 of 1172 items -> receipt.json
 ```
 
 The record has 30 of the same 117 questions right, and only one result differs. The verdict compares question by question, so 117 were enough.
+
+`verify` checks the receipt without the model: the questions are the ones the random order gives, and the verdict follows from the answers listed.
+
+The downloads are 90 MB of packages on Windows and a model of 531 MB. To clean up, delete the cloned folder. Models, logs and word tables are in `evalrecount-data` inside it. The packages also stay in uv's own cache, which `uv cache clean` empties for all your projects.
+
+## Check a file of your own
+
+The record is the name of a dataset on Hugging Face. The model is a GGUF file on your machine, or `owner/repo/file` on Hugging Face. This is the 4-bit row of the table at the top:
+
+```
+uv run --no-sync evalrecount audit AlElG/LFM2.5-230M-IFBench --model LiquidAI/LFM2.5-230M-GGUF/LFM2.5-230M-Q4_0.gguf --full --out receipt-q4.json
+```
+
+`--full` runs every question, also after the verdict is clear. For the full file, all 300 took 9 minutes on an idle laptop. A busy one needs longer. For a quick look, use `--max-items 20` in its place. `evalrecount audit --help` lists the other options.
+
+Two full receipts for one record can be compared:
+
+```
+uv run --no-sync evalrecount compare examples/LFM2.5-230M-IFBench.F16.json examples/LFM2.5-230M-IFBench.Q4_0.json
+```
 
 For a model newer than the Python bindings, download a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) and add `--llama-server path/to/llama-server`.
 
 ## What it can read
 
-- **IFEval and IFBench item logs** with a hash for every prompt, in three layouts. All ten IFEval and IFBench runs that [AlElG](https://huggingface.co/AlElG) published in December 2026 can be read, for example `AlElG/LFM2.5-230M-IFBench`. Add `:on` or `:off` when one dataset holds two runs.
+- **IFEval and IFBench item logs** with a hash for every prompt. All ten IFEval and IFBench runs that [AlElG](https://huggingface.co/AlElG) published in December 2026 can be read, for example `AlElG/LFM2.5-230M-IFBench`. When one dataset holds a run with thinking and one without, add `:on` or `:off` to its name.
 - **ARC-Challenge logs of the first Open LLM Leaderboard**, from 2023 and 2024.
 
-`evalrecount check RECORD` reads a record without a model. It says whether the announced score is the mean of the log, and which facts the record leaves out.
+`uv run --no-sync evalrecount check RECORD` reads a record without a model. It says whether the announced score is the mean of the log, and which facts the record leaves out.
 
 ## What it says
 
@@ -100,7 +131,7 @@ A checker can still hide an audit they did not like. No tool can see that.
 - Padding smaller than the 3-point margin.
 - A receipt invented by the checker. A second person has to run the audit.
 
-How many questions an audit needs varies. In the examples, HOLDS took 105, 181 and 243 of 300 on IFBench, 181 of 541 on IFEval and 117 of 1,172 on ARC-Challenge. The 4-bit file took all 300.
+How many questions an audit needs varies. In the examples, HOLDS was clear after 105, 181 and 243 of 300 questions on IFBench, 181 of 541 on IFEval and 117 of 1,172 on ARC-Challenge. All but the last then ran to the end because of `--full`. The verdict on the 4-bit file needed all 300.
 
 ## License
 

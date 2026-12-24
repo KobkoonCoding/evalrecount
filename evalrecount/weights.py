@@ -8,7 +8,6 @@ from __future__ import annotations
 import hashlib
 import json
 import struct
-import urllib.request
 from collections import defaultdict
 from dataclasses import asdict, dataclass
 from enum import Enum
@@ -17,7 +16,7 @@ from typing import BinaryIO, Callable, Mapping
 
 import numpy as np
 
-from .files import HUB
+from .files import HUB, open_url
 from .record import RecordError
 
 METHOD = 2  # raise this when the comparison changes, so that saved reports are made again
@@ -146,8 +145,7 @@ def check(recipe: Mapping[str, object], gguf_file: Path, gguf_sha256: str, cache
     pair = hashlib.sha256(f"{METHOD}:{expected}:{gguf_sha256}".encode()).hexdigest()
     saved = cache / f"{pair}.json"
     if not saved.exists():
-        request = urllib.request.Request(f"{HUB}/{model}/resolve/{revision}/model.safetensors", headers={"User-Agent": "evalrecount"})
-        with urllib.request.urlopen(request, timeout=300) as reply:
+        with open_url(f"{HUB}/{model}/resolve/{revision}/model.safetensors", timeout=300) as reply:
             report = compare(reply, str(expected), gguf_file)
         saved.parent.mkdir(parents=True, exist_ok=True)
         saved.write_text(json.dumps(asdict(report) | {"checkpoint_sha256": expected}), "utf-8")

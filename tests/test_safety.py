@@ -1,5 +1,6 @@
 """Published records and model repositories are strangers' data."""
 import http.server
+import socketserver
 import threading
 
 import pytest
@@ -36,11 +37,26 @@ def test_download_that_is_cut_off_is_not_kept(tmp_path):
         def log_message(self, *args):
             pass
 
-    server = http.server.HTTPServer(("127.0.0.1", 0), CutOff)
+    server = socketserver.TCPServer(("127.0.0.1", 0), CutOff)
     threading.Thread(target=server.handle_request, daemon=True).start()
     with pytest.raises(OSError, match="cut off after 9 of 1000"):
-        files.fetch(f"http://127.0.0.1:{server.server_port}/model.gguf", tmp_path / "model.gguf")
+        files.fetch(f"http://127.0.0.1:{server.server_address[1]}/model.gguf", tmp_path / "model.gguf")
     assert not list(tmp_path.iterdir())
+
+
+def test_a_name_that_does_not_exist_is_not_reported_as_a_login_problem():
+    class Unauthorized(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(401)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = socketserver.TCPServer(("127.0.0.1", 0), Unauthorized)
+    threading.Thread(target=server.handle_request, daemon=True).start()
+    with pytest.raises(OSError, match="nothing public at .*/someone/typo .*check the spelling"):
+        files.fetch_json(f"http://127.0.0.1:{server.server_address[1]}/someone/typo")
 
 
 def test_unknown_tensor_names_do_not_hide_a_different_model():

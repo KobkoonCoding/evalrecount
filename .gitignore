@@ -6,4 +6,4 @@ build/
 dist/
 .venv/
 evalrecount-data/
-receipt.json
+receipt*.json

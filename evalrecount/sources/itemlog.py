@@ -2,13 +2,12 @@
 from __future__ import annotations
 
 import csv
-import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Mapping
 
 from .. import benchmarks
-from ..files import HUB, fetch, read_json, sha256
+from ..files import HUB, fetch, read_json, read_json_lines, sha256
 from ..record import Item, Outcome, Record, RecordError
 from . import Dataset, Machine, Runner
 
@@ -71,8 +70,7 @@ class ItemLog:
         self.data, self.dataset, self.method = data, dataset, reader(dataset, run)
         self.benchmark = benchmarks.load(self.method.benchmark, data)
         log = dataset.file("items.jsonl")
-        rows = [json.loads(line) for line in log.read_text("utf-8").splitlines() if line.strip()]
-        rows = [row for row in rows if row.get("thinking") in (None, self.method.run)]
+        rows = [row for row in read_json_lines(log) if row.get("thinking") in (None, self.method.run)]
         method, settings = self.method, self.method.settings
         self.record = Record(
             name=f"{method.model} on {self.benchmark.__name__.rpartition('.')[2]}" + (f", {method.run}" if method.run else ""),

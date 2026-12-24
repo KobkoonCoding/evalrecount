@@ -23,10 +23,10 @@ def runner_from(outcomes, distance=None):
 
 
 def test_false_certification_stays_under_five_percent_at_the_boundary():
-    d = np.zeros(1000)
-    d[:35], d[35:100] = 1, -1
+    d = np.zeros(200)
+    d[:7], d[7:20] = 1, -1
     rng = np.random.default_rng(1)
-    wrong = sum(mean_side((rng.permutation(d) + 1) / 2, 1000, 0.485)[0] is Side.ABOVE for _ in range(600))
+    wrong = sum(mean_side((rng.permutation(d) + 1) / 2, 200, 0.485)[0] is Side.ABOVE for _ in range(600))
     assert wrong / 600 <= 0.054
 
 
