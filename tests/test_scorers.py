@@ -35,3 +35,8 @@ def test_a_table_that_cannot_be_fetched_is_named(tmp_path, monkeypatch):
     monkeypatch.setattr(nltk, "download", lambda *args, **options: False)
     with pytest.raises(RuntimeError, match="tokenizers/punkt_tab"):
         benchmarks.load("ifeval", tmp_path)
+
+
+def test_only_folders_that_hold_tables_are_searched(tmp_path):
+    benchmarks.load("ifbench", tmp_path)
+    assert not [folder for folder in nltk.data.path if folder.endswith(".nltk_data")]

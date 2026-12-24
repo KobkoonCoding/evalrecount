@@ -63,4 +63,7 @@ def load(name: str, data: Path) -> ModuleType:
         raise RecordError(f"this tool cannot score {name}; it can score {' and '.join(TABLES)}")
     langdetect.DetectorFactory.seed = 0
     _fetch_tables(TABLES[name], data / "nltk")
-    return importlib.import_module(f".{name}", __package__)
+    module = importlib.import_module(f".{name}", __package__)
+    # The IFBench scorer adds an empty folder of its own, and NLTK warns about it on systems where new folders are group-writable.
+    nltk.data.path[:] = [folder for folder in nltk.data.path if Path(folder).name != ".nltk_data"]
+    return module
