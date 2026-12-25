@@ -73,6 +73,8 @@ Both runs below used the same model file and the same questions, in the same ord
 
 In the IFBench run 21 answers had different words, and none of them changed the result. The receipts are in [results/linux](results/linux).
 
+The runs on the Linux server were supported by the Erawan HPC Project, Information Technology Service Center (ITSC), Chiang Mai University, Chiang Mai, Thailand.
+
 ## Old scores drawn at random
 
 These six come from the 200 sets drawn at random from the first Open LLM Leaderboard, the smallest downloads first. Nine were planned, and six were done when the time set in advance was up. All ran on the laptop from ready-made Q8_0 files.
